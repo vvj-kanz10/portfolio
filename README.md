@@ -22,9 +22,3 @@ Small touches: light theme by default with a dark mode toggle, a certificate sli
 ## Run it locally
 
 Download or clone the repo and open `index.html` in any browser.
-
-## Contact
-
-- Email: vishnvijay6469@gmail.com
-- GitHub: https://github.com/vvj-kanz10
-- LinkedIn: https://www.linkedin.com/in/vishnu-vijay-360a0b321
