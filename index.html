@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vishnu Vijay | Java Developer</title>
+<meta name="description" content="Vishnu Vijay - B.Tech CSE student and Java Development intern at The Entrepreneurship Network, based in Kerala.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Instrument+Sans:wght@400;500;600&family=Instrument+Serif:ital@1&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #faf8f4;
+    --text: #1d1d1b;
+    --muted: #6b6a64;
+    --line: #e5e1d8;
+    --accent: #b4491f;
+    --soft: #f1ede4;
+    --serif: "Bricolage Grotesque", "Helvetica Neue", Arial, sans-serif;
+    --accent-font: "Instrument Serif", Georgia, serif;
+    --sans: "Instrument Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --mono: "DM Mono", ui-monospace, Menlo, Consolas, monospace;
+  }
+  :root[data-theme="dark"] {
+    --bg: #141412;
+    --text: #efece5;
+    --muted: #a09d94;
+    --line: #2a2926;
+    --accent: #f08a5d;
+    --soft: #1d1c19;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: var(--sans);
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+    font-size: 1.02rem;
+    transition: background .25s, color .25s;
+  }
+  a { color: inherit; }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 0 24px; }
+
+  /* Nav */
+  nav { padding: 22px 0; }
+  nav .wrap { display: flex; align-items: center; justify-content: space-between; }
+  .logo { font-family: var(--serif); font-weight: 600; font-size: 1.15rem; text-decoration: none; }
+  .links { display: flex; gap: 22px; align-items: center; font-size: 0.9rem; }
+  .links a { text-decoration: none; color: var(--muted); }
+  .links a:hover { color: var(--accent); }
+  #theme {
+    background: none; border: none; color: var(--muted); cursor: pointer;
+    font-size: 1.05rem; padding: 4px; line-height: 1;
+  }
+  #theme:hover { color: var(--accent); }
+
+  /* Hero */
+  .hero { padding: 72px 0 40px; }
+  .eyebrow { font-family: var(--mono); font-size: 0.8rem; color: var(--accent); letter-spacing: 0.04em; }
+  .hero h1 {
+    font-family: var(--serif); font-weight: 600;
+    font-size: clamp(2.4rem, 7vw, 3.7rem); line-height: 1.08; letter-spacing: -0.025em;
+    margin: 14px 0 22px;
+  }
+  .hero h1 em { font-family: var(--accent-font); font-style: italic; font-weight: 400; color: var(--accent); font-size: 1.12em; }
+  .hero p { color: var(--muted); max-width: 600px; margin-bottom: 14px; }
+  .hero p b { color: var(--text); font-weight: 500; }
+  .cta { margin-top: 26px; display: flex; gap: 22px; flex-wrap: wrap; font-size: 0.95rem; }
+  .cta a { text-decoration: none; border-bottom: 1.5px solid var(--accent); padding-bottom: 2px; font-weight: 500; }
+  .cta a:hover { color: var(--accent); }
+
+  /* Sections */
+  section { padding: 56px 0 8px; border-top: 1px solid var(--line); margin-top: 48px; }
+  .hero + section { margin-top: 0; }
+  h2 {
+    font-family: var(--serif); font-weight: 600; font-size: 1.6rem; letter-spacing: -0.02em;
+    margin-bottom: 26px;
+  }
+  .num { font-family: var(--mono); font-size: 0.8rem; color: var(--accent); font-weight: 400; margin-right: 10px; vertical-align: middle; }
+
+  /* Rows (experience, projects, education) - no boxes, just lines */
+  .row { display: grid; grid-template-columns: 150px 1fr; gap: 8px 28px; padding: 18px 0; }
+  .row + .row { border-top: 1px dashed var(--line); }
+  .when { font-family: var(--mono); font-size: 0.8rem; color: var(--muted); padding-top: 5px; }
+  .row h3 { font-family: var(--serif); font-weight: 600; font-size: 1.15rem; line-height: 1.35; }
+  .row .where { color: var(--accent); font-size: 0.92rem; margin-bottom: 4px; }
+  .row p { color: var(--muted); font-size: 0.97rem; }
+  .row a.more { display: inline-block; margin-top: 8px; font-size: 0.9rem; color: var(--text); text-decoration: none; border-bottom: 1px solid var(--accent); }
+  .row a.more:hover { color: var(--accent); }
+
+  .stack { font-family: var(--mono); font-size: 0.82rem; color: var(--muted); margin-top: 8px; }
+
+  /* Skills */
+  .skills { display: flex; flex-wrap: wrap; gap: 8px 26px; font-family: var(--mono); font-size: 0.9rem; }
+  .skills span::before { content: "→ "; color: var(--accent); }
+
+  /* Certificate slider */
+  .slider-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+  .slider-head h2 { margin: 0; }
+  .arrows { display: flex; gap: 8px; }
+  .arrows button {
+    width: 38px; height: 38px; border-radius: 50%; cursor: pointer;
+    background: none; border: 1px solid var(--line); color: var(--text); font-size: 1.05rem;
+    transition: all .2s;
+  }
+  .arrows button:hover { border-color: var(--accent); color: var(--accent); }
+  .slider {
+    display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory;
+    padding: 4px 24px 18px; margin: 0 -24px; scroll-padding: 0 24px; scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  .slider::-webkit-scrollbar { display: none; }
+  .cert {
+    flex: 0 0 min(280px, 78%); scroll-snap-align: start;
+    background: var(--soft); border-radius: 14px; padding: 24px 22px; min-height: 190px;
+    display: flex; flex-direction: column;
+  }
+  .cert .tag { font-family: var(--mono); font-size: 0.74rem; color: var(--accent); margin-bottom: 14px; }
+  .cert h3 { font-family: var(--serif); font-weight: 600; font-size: 1.12rem; line-height: 1.3; margin-bottom: 8px; }
+  .cert p { color: var(--muted); font-size: 0.9rem; line-height: 1.55; }
+  .cert .date { margin-top: auto; padding-top: 14px; font-family: var(--mono); font-size: 0.76rem; color: var(--muted); }
+  .hint { color: var(--muted); font-size: 0.85rem; margin-top: 2px; }
+
+  /* Contact */
+  .contact p { color: var(--muted); max-width: 520px; margin-bottom: 20px; }
+  .mail { font-family: var(--serif); font-size: clamp(1.3rem, 4.5vw, 1.8rem); text-decoration: none; border-bottom: 2px solid var(--accent); }
+  .mail:hover { color: var(--accent); }
+  .socials { margin-top: 24px; display: flex; gap: 22px; font-size: 0.92rem; }
+  .socials a { color: var(--muted); }
+  .socials a:hover { color: var(--accent); }
+
+  footer { color: var(--muted); font-size: 0.82rem; padding: 64px 0 40px; }
+
+  .fade { opacity: 0; transform: translateY(12px); transition: opacity .6s ease, transform .6s ease; }
+  .fade.show { opacity: 1; transform: none; }
+
+  @media (max-width: 620px) {
+    .row { grid-template-columns: 1fr; gap: 0; }
+    .when { padding-top: 0; margin-bottom: 4px; }
+    .links a.hide-sm { display: none; }
+    .hero { padding-top: 40px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .fade { transition: none; opacity: 1; transform: none; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="logo" href="#top">Vishnu Vijay</a>
+    <div class="links">
+      <a class="hide-sm" href="#work">Work</a>
+      <a class="hide-sm" href="#projects">Projects</a>
+      <a class="hide-sm" href="#certificates">Certificates</a>
+      <a href="#contact">Contact</a>
+      <button id="theme" aria-label="Switch theme" title="Switch theme">☾</button>
+    </div>
+  </div>
+</nav>
+
+<main class="wrap" id="top">
+
+  <!-- HERO -->
+  <header class="hero">
+    <div class="eyebrow">JAVA DEVELOPMENT INTERN · KERALA, INDIA</div>
+    <h1>Hi, I'm Vishnu. I build the <em>behind-the-scenes</em> part of software.</h1>
+    <p>
+      I'm a third-year Computer Science student at Chinmaya Vishwa Vidyapeeth, and right now
+      I'm a <b>Java Development intern at The Entrepreneurship Network</b>, where I'm
+      learning to build real backend services with Java and Spring Boot.
+    </p>
+    <p>
+      I like code that's clean, simple to follow and actually useful to the person on the
+      other side of the screen. Thanks for stopping by, have a look around.
+    </p>
+    <div class="cta">
+      <a href="#projects">See what I've built</a>
+      <a href="#contact">Say hello</a>
+    </div>
+  </header>
+
+  <!-- WORK -->
+  <section id="work" class="fade">
+    <h2><span class="num">01</span>Where I've worked</h2>
+    <div class="row">
+      <div class="when">Dec 2026 – Jan 2027</div>
+      <div>
+        <h3>Java Development Intern</h3>
+        <div class="where">The Entrepreneurship Network · Remote</div>
+        <p>
+          A 45-day internship building Java projects through daily tasks: core OOP, the
+          Collections Framework and REST APIs with Spring Boot. Every task is pushed to a
+          public GitHub repo.
+        </p>
+        <a class="more" href="https://github.com/vvj-kanz10/TEN-Internship" target="_blank" rel="noopener">See the task repo →</a>
+      </div>
+    </div>
+    <div class="row">
+      <div class="when">Earlier</div>
+      <div>
+        <h3>Web Development Intern</h3>
+        <div class="where">InAmigos Foundation · Remote</div>
+        <p>My first internship, working on web development tasks with HTML, CSS and React basics.</p>
+        <a class="more" href="https://drive.google.com/drive/folders/1cGODlHjn_KjI8mMEw1o37ikqgXjSuNDP?usp=drive_link" target="_blank" rel="noopener">See my work →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects" class="fade">
+    <h2><span class="num">02</span>Things I've built</h2>
+    <div class="row">
+      <div class="when">Semester 5 · Group</div>
+      <div>
+        <h3>AI-Powered Smart Expense Tracker</h3>
+        <p>
+          A backend for tracking expenses, built with Java and Spring Boot. It helps people
+          record what they spend and see where their money actually goes.
+        </p>
+        <div class="stack">Java · Spring Boot · REST API</div>
+        <a class="more" href="https://github.com/vvj-kanz10/expense-tracker" target="_blank" rel="noopener">View on GitHub →</a>
+      </div>
+    </div>
+    <div class="row">
+      <div class="when">Dec 2026</div>
+      <div>
+        <h3>This portfolio</h3>
+        <p>
+          My first project at TEN. It's plain HTML, CSS and a bit of JavaScript, with no
+          frameworks, so it stays fast and easy to read.
+        </p>
+        <div class="stack">HTML · CSS · JavaScript</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills" class="fade">
+    <h2><span class="num">03</span>What I work with</h2>
+    <div class="skills">
+      <span>Java</span><span>Spring Boot</span><span>OOP</span><span>Collections</span>
+      <span>REST APIs</span><span>DBMS</span><span>C</span><span>Python</span>
+      <span>HTML &amp; CSS</span><span>React (basics)</span><span>Git &amp; GitHub</span><span>Figma</span>
+    </div>
+  </section>
+
+  <!-- CERTIFICATES -->
+  <section id="certificates" class="fade">
+    <div class="slider-head">
+      <h2><span class="num">04</span>Certificates</h2>
+      <div class="arrows">
+        <button id="prev" aria-label="Previous">←</button>
+        <button id="next" aria-label="Next">→</button>
+      </div>
+    </div>
+    <div class="slider" id="slider">
+      <article class="cert">
+        <div class="tag">INFOSYS SPRINGBOARD</div>
+        <h3>Programming using Java</h3>
+        <p>Core Java programming, the base for everything else.</p>
+        <div class="date">Aug 2025</div>
+      </article>
+      <article class="cert">
+        <div class="tag">INFOSYS SPRINGBOARD</div>
+        <h3>Java Programming Fundamentals</h3>
+        <p>Syntax, control flow, classes and objects.</p>
+        <div class="date">Apr 2026</div>
+      </article>
+      <article class="cert">
+        <div class="tag">INFOSYS SPRINGBOARD</div>
+        <h3>Data Structures and Algorithms using Java</h3>
+        <p>Core data structures and algorithms, written in Java.</p>
+        <div class="date">Apr 2026</div>
+      </article>
+      <article class="cert">
+        <div class="tag">INFOSYS SPRINGBOARD</div>
+        <h3>DBMS, Parts 1 &amp; 2</h3>
+        <p>Database fundamentals and how relational databases work.</p>
+        <div class="date">Apr 2026</div>
+      </article>
+      <article class="cert">
+        <div class="tag">INFOSYS SPRINGBOARD</div>
+        <h3>Introduction to NoSQL Databases</h3>
+        <p>What NoSQL is and when it beats a relational database.</p>
+        <div class="date">Apr 2026</div>
+      </article>
+      <article class="cert">
+        <div class="tag">INFOSYS SPRINGBOARD</div>
+        <h3>Software Engineering and Agile Software Development</h3>
+        <p>How software teams plan, build and ship.</p>
+        <div class="date">Apr 2026</div>
+      </article>
+      <article class="cert">
+        <div class="tag">INFOSYS SPRINGBOARD</div>
+        <h3>Agile Scrum in Practice</h3>
+        <p>Sprints, roles and ceremonies in a real Scrum setup.</p>
+        <div class="date">Apr 2026</div>
+      </article>
+      <article class="cert">
+        <div class="tag">FORAGE · HPE</div>
+        <h3>Software Engineering Job Simulation</h3>
+        <p>Worked through real software engineering tasks in a virtual job simulation.</p>
+        <div class="date">Apr 2026</div>
+      </article>
+      <article class="cert">
+        <div class="tag">DUBAI FUTURE FOUNDATION</div>
+        <h3>One Million Prompters</h3>
+        <p>Prompt engineering certification.</p>
+        <div class="date">2026</div>
+      </article>
+      <article class="cert">
+        <div class="tag">BE10X</div>
+        <h3>AI Tools &amp; Claude Workshop</h3>
+        <p>Hands-on workshop on using AI tools in day-to-day work.</p>
+        <div class="date">31 Oct 2026</div>
+      </article>
+      <article class="cert">
+        <div class="tag">FREE COURSE</div>
+        <h3>Introduction to Python</h3>
+        <p>Beginner course covering Python basics.</p>
+        <div class="date">Jul 2025</div>
+      </article>
+    </div>
+    <p class="hint">Swipe or use the arrows to see more.</p>
+  </section>
+
+  <!-- EDUCATION -->
+  <section id="education" class="fade">
+    <h2><span class="num">05</span>Education</h2>
+    <div class="row">
+      <div class="when">2024 – 2028</div>
+      <div>
+        <h3>B.Tech, Computer Science &amp; Engineering</h3>
+        <div class="where">Chinmaya Vishwa Vidyapeeth (CVV-IST), Kerala</div>
+        <p>CGPA 9.66 across semesters 1 to 4.</p>
+      </div>
+    </div>
+    <div class="row">
+      <div class="when">Before college</div>
+      <div>
+        <h3>Chavara International School, Amanakara</h3>
+        <p>ISC (Class 12): 92.25% · ICSE (Class 10): 91%</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="contact fade">
+    <h2><span class="num">06</span>Let's talk</h2>
+    <p>
+      I'm always happy to chat about internships, projects or just Java. The easiest way
+      to reach me is by email.
+    </p>
+    <a class="mail" href="mailto:vishnvijay6469@gmail.com">vishnvijay6469@gmail.com</a>
+    <div class="socials">
+      <a href="https://github.com/vvj-kanz10" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://www.linkedin.com/in/vishnu-vijay-360a0b321" target="_blank" rel="noopener">LinkedIn</a>
+    </div>
+  </section>
+
+</main>
+
+<footer class="wrap">© <span id="year"></span> Vishnu Vijay · Made with plain HTML and CSS</footer>
+
+<script>
+  // Theme: light by default, remember the choice
+  const root = document.documentElement;
+  const themeBtn = document.getElementById('theme');
+  let saved = null;
+  try { saved = localStorage.getItem('theme'); } catch (e) {}
+  setTheme(saved === 'dark' ? 'dark' : 'light');
+
+  function setTheme(t) {
+    root.setAttribute('data-theme', t);
+    themeBtn.textContent = t === 'dark' ? '☀' : '☾';
+    try { localStorage.setItem('theme', t); } catch (e) {}
+  }
+  themeBtn.addEventListener('click', () => {
+    setTheme(root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+  });
+
+  // Certificate slider arrows
+  const slider = document.getElementById('slider');
+  const step = () => Math.min(296, slider.clientWidth * 0.8);
+  document.getElementById('next').addEventListener('click', () => slider.scrollBy({ left: step(), behavior: 'smooth' }));
+  document.getElementById('prev').addEventListener('click', () => slider.scrollBy({ left: -step(), behavior: 'smooth' }));
+
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  // Gentle fade-in on scroll
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('show'); io.unobserve(e.target); } });
+  }, { threshold: 0.08 });
+  document.querySelectorAll('.fade').forEach(el => io.observe(el));
+</script>
+</body>
+</html>
